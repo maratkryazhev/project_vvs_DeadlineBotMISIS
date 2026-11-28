@@ -41,7 +41,7 @@
 ## 📂 Структура проекта
 
 ```text
-deadline_bot/
+project_vvs_DeadlineBotMISIS/
 ├── bot/
 │   ├── __init__.py
 │   ├── bot_service.py     # Жизненный цикл бота и запуск цикла asyncio
