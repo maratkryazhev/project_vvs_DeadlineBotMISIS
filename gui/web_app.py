@@ -150,7 +150,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <div style="font-size:15px; font-weight:600; margin-bottom:10px;">🔄 Присоединиться к другой группе</div>
                 <div class="form-group">
                     <label>Код новой группы:</label>
-                    <input type="text" id="newGroupCode" placeholder="Например: 1122 или IVT21">
+                    <input type="text" id="newGroupCode" placeholder="Например: 1122">
                 </div>
                 <button class="btn-submit" style="background:#475569;" onclick="joinNewGroup()">Войти по коду</button>
             </div>

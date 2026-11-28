@@ -2,8 +2,7 @@
 
 Запускает:
 1. Асинхронный сервер Web GUI (aiohttp).
-2. Автоматический фоновый HTTPS-туннель (SSH с постоянным keepalive).
-3. Telegram-бота (aiogram) с привязкой кнопки Mini App.
+2. Telegram-бота (aiogram).
 
 Всё работает в едином цикле asyncio в ОДНОЙ команде!
 """

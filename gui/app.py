@@ -523,7 +523,7 @@ class DeadlineManagerGUI:
         ttk.Label(form, text="Код для входа:").grid(row=1, column=0, sticky="w", pady=6)
         ent_code = ttk.Entry(form, width=24)
         ent_code.grid(row=1, column=1, sticky="ew", pady=6)
-        ttk.Label(form, text="(например: IVT21 или BPI23)", font=("Helvetica", 9), foreground="#7f8c8d").grid(row=2, column=1, sticky="w")
+        ttk.Label(form, text="(например: БПМ-26-6-3)", font=("Helvetica", 9), foreground="#7f8c8d").grid(row=2, column=1, sticky="w")
 
         def save():
             name = ent_name.get().strip()
