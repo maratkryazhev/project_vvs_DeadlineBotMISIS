@@ -1,32 +1,11 @@
 from typing import Optional
-from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
+from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, ReplyKeyboardMarkup, KeyboardButton
 import config
 
 
-def main_menu_keyboard(web_app_url: Optional[str] = None, user_id: Optional[int] = None) -> InlineKeyboardMarkup:
-    """Главное меню бота с поддержкой персонального Telegram Mini App."""
-    url = (web_app_url or config.WEB_APP_URL or "").strip()
-    buttons = []
-
-    # Добавляем user_id в URL для мгновенной персонализации под конкретного студента
-    if url.startswith("https://"):
-        personal_url = f"{url}?user_id={user_id}" if user_id else url
-        buttons.append([
-            InlineKeyboardButton(
-                text="📱 Открыть дедлайны моей группы",
-                web_app=WebAppInfo(url=personal_url)
-            )
-        ])
-    elif url.startswith("http://"):
-        personal_url = f"{url}?user_id={user_id}" if user_id else url
-        buttons.append([
-            InlineKeyboardButton(
-                text="🌐 Открыть панель в браузере",
-                url=personal_url
-            )
-        ])
-
-    buttons.extend([
+def main_menu_keyboard(user_id: Optional[int] = None) -> InlineKeyboardMarkup:
+    """Главное меню бота."""
+    buttons = [
         [
             InlineKeyboardButton(text="📅 Мои дедлайны", callback_data="show_deadlines"),
             InlineKeyboardButton(text="➕ Добавить дедлайн", callback_data="add_deadline_start")
@@ -38,8 +17,7 @@ def main_menu_keyboard(web_app_url: Optional[str] = None, user_id: Optional[int]
         [
             InlineKeyboardButton(text="ℹ️ Справка и команды", callback_data="show_help")
         ]
-    ])
-
+    ]
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
 

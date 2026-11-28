@@ -119,7 +119,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
                 <div class="form-group">
                     <label>Предмет / Дисциплина:</label>
-                    <input type="text" id="addSubject" placeholder="Например: Высшая математика, Физика">
+                    <input type="text" id="addSubject" placeholder="Например: Математический анализ, Физика">
                 </div>
                 <div class="form-group">
                     <label>Название задания:</label>
