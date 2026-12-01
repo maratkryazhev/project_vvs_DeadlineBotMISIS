@@ -24,17 +24,13 @@ async def run_app():
     host = "127.0.0.1"
 
     print(f"\n=======================================================")
-    print(f"🎓 UNIVERSITY DEADLINE MANAGER & TELEGRAM BOT")
+    print(f"🎓 DeadlineBotMISIS")
     print(f"🚀 Запуск локального сервера: http://{host}:{port}")
     print(f"=======================================================\n")
 
     dashboard = WebDashboardApp(db_path=config.DB_PATH, token=config.BOT_TOKEN, host=host, port=port)
 
-    try:
-        await dashboard.run()
-    except KeyboardInterrupt:
-        pass
-
+    await dashboard.run()
 
 def main():
     parser = argparse.ArgumentParser()
