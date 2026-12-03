@@ -58,4 +58,4 @@ project_vvs_DeadlineBotMISIS/
 ├── main.py                # Главная точка входа: запуска бота+сайта
 ├── requirements.txt       # Зависимости проекта
 ├── README.md              # Документация проекта
-└── requirements.txt       # Запуск десктопного окна
+└── run_gui.py             # Запуск десктопного окна
