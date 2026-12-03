@@ -7,6 +7,7 @@
 import os
 os.environ["TK_SILENCE_DEPRECATION"] = "1"
 
+import socket
 import threading
 import asyncio
 import datetime
@@ -386,10 +387,29 @@ class DeadlineManagerGUI:
     # =====================================================================
     # ОБНОВЛЕНИЕ ДАННЫХ ИЗ БАЗЫ
     # =====================================================================
+    def check_external_server(self):
+        # Проверяет, не запущен ли main.py (порт 8080) в другом процессе
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.settimeout(0.5)
+                if s.connect_ex(('127.0.0.1', 8080)) == 0:
+                    self.status_lbl.config(text="🟢 Бот работает (через Сервер)", fg="#27ae60")
+                    self.btn_start.config(state="disabled")
+                    self.btn_stop.config(state="disabled")
+                    return
+        except Exception:
+            pass
+
+        if not self.bot_runner:
+            self.status_lbl.config(text="🔴 Остановлен", fg="#c0392b")
+            self.btn_start.config(state="normal")
+            self.btn_stop.config(state="disabled")
+
     def refresh_all_data(self):
         self.load_stats()
         self.load_groups_table()
         self.load_deadlines_table()
+        self.check_external_server()
 
     def load_stats(self):
         stats = self.sync_db.get_stats()
