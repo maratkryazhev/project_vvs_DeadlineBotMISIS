@@ -55,6 +55,7 @@ project_vvs_DeadlineBotMISIS/
 ├── .env.example           # Шаблон токена бота (оригинал засекречен)
 ├── config.py              # Конфигурация и переменные окружения
 ├── database.py            # AsyncDatabase (aiosqlite) и SyncDatabase (sqlite3)
-├── main.py                # Главная точка входа (запускает Web GUI по умолчанию или CLI)
+├── main.py                # Главная точка входа: запуска бота+сайта
 ├── requirements.txt       # Зависимости проекта
-└── README.md              # Документация проекта
+├── README.md              # Документация проекта
+└── requirements.txt       # Запуск десктопного окна
